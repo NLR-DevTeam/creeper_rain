@@ -5,4 +5,6 @@ scoreboard players reset summon_count creeper_rain
 scoreboard players reset summon_interval creeper_rain
 ##提示开始
 tellraw @a {"text": "\u00A7aCreeper雨已停止"}
+kill @e[type=creeper]
+tellraw @a {"text": "已清除所有Creeper"}
 execute as @a at @s run playsound entity.arrow.hit_player voice @s ~ ~ ~ 1 1 1

@@ -1,0 +1,28 @@
+{
+    "type": "multi_action",
+    "actions": [
+        {
+            "label": {"text": "开 始","color": "blue","hover_event": {"action": "show_text","value": "Creeper雨，启动!"}},
+            "action": {
+                "type": "run_command",
+                "command": "function creeper_rain:start"
+            }
+        },
+        {
+            "label": {"text":"停 止","color": "red","hover_event": {"action":"show_text","value":"\u00A7d停止Creeper雨"}},
+            "action": {
+                "type": "run_command",
+                "command": "function creeper_rain:stop"
+            }
+        },
+        {
+            "label": {"text": "设 置","color": "light_purple","hover_event": {"action":"show_text","value":"\u00A7d进入设置"}},
+            "action": {
+                "type": "show_dialog",
+                "dialog": "creeper_rain:setting"
+            }
+        }
+    ],
+    "title": "菜 单",
+    "columns": 1
+}

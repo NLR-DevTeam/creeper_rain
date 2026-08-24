@@ -1,0 +1,82 @@
+{
+    "type": "multi_action",
+    "title": "设 置",
+    "inputs": [
+        {
+            "key": "speed",
+            "type": "number_range",
+            "width": 400,
+            "start": 0.1,
+            "end": 2,
+            "step": 0.1,
+            "initial": 1.2,
+            "label": {"text":"Creeper的下落速度（默认1.2）","color": "aqua"}
+        },
+        {
+            "key": "radius",
+            "type": "number_range",
+            "width": 400,
+            "start": 1,
+            "end": 40,
+            "step": 1,
+            "initial": 20,
+            "label": {"text":"Creeper的生成半径（默认20）","color": "aqua"}
+        },
+        {
+            "key": "number",
+            "type": "number_range",
+            "width": 400,
+            "start": 1,
+            "end": 20,
+            "step": 1,
+            "initial": 10,
+            "label": {"text":"Creeper的生成个数（默认10）","color": "aqua"}
+        },
+        {
+            "key": "interval",
+            "type": "number_range",
+            "width": 400,
+            "start": 1,
+            "end": 100,
+            "step": 1,
+            "initial": 10,
+            "label": {"text":"Creeper的生成间隔（单位tick,默认10）","color": "aqua"}
+        },
+        {
+            "key": "hight",
+            "type": "number_range",
+            "width": 400,
+            "start": 1,
+            "end": 50,
+            "step": 1,
+            "initial": 20,
+            "label": {"text":"Creeper的生成高度（15为在玩家Y轴加15高度生成)","color": "aqua"}
+        },
+        {
+            "key": "boom_time",
+            "type": "number_range",
+            "width": 400,
+            "start": 1,
+            "end": 100,
+            "step": 1,
+            "initial": 30,
+            "label": {"text":"Creeper落地后引爆时间（单位tick,默认30tick）","color": "aqua"}
+        }
+    ],
+    "actions": [
+        {
+            "label": {"text": "保 存","color": "green","hover_event": {"action": "show_text","value": "保存当前设置"}},
+            "action": {
+                "type": "dynamic/run_command",
+                "template": "function creeper_rain:setting/use_setting {number:$(number),radius:$(radius),interval:$(interval),speed:$(speed),hight:$(hight),time:$(boom_time)}"
+            }
+        }
+    ],
+    "exit_action": {
+        "label": {"text":"返 回","hover_event": {"action": "show_text","value": "不要忘记保存设置！"}},
+        "action": {
+            "type": "show_dialog",
+            "dialog": "creeper_rain:menu"
+        }
+    }
+}

@@ -28,5 +28,12 @@ $tellraw @a {"text": "\u00A7a已将Creeper的生成高度设置为$(hight)"}
 $data modify storage creeper_rain time set value $(time)
 $tellraw @a {"text": "\u00A7a已将Creeper的引爆时间设置为$(time)"}
 
+## 设置Creeper是否为闪电状态
+$scoreboard players set powered creeper_rain $(status)
+$data modify storage creeper_rain powered set value $(status)
+execute if score powered creeper_rain matches 1 run tellraw @a {"text": "\u00A7aCreeper状态已开启"}
+execute at @e[type=creeper,tag=creeper_rain] as @s run data modify entity @s powered set from storage creeper_rain
+execute if score powered creeper_rain matches 0 run tellraw @a [{"text": "\u00A7aCreeper状态"},{text:"未开启",color:"red"}]
+
 #叮叮～
 execute as @a at @s run playsound entity.arrow.hit_player voice @s ~ ~ ~ 1 1 1

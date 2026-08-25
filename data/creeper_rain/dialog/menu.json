@@ -1,5 +1,6 @@
 {
     "type": "multi_action",
+    "external_title": "Creeper rain 菜单",
     "actions": [
         {
             "label": {"text": "开 始","color": "blue","hover_event": {"action": "show_text","value": "Creeper雨，启动!"}},
@@ -21,6 +22,13 @@
                 "type": "show_dialog",
                 "dialog": "creeper_rain:setting"
             }
+        }
+    ],
+    "body": [
+        {
+            "type": "minecraft:plain_message",
+            "contents": {"text": "按下快捷键（默认为 G）或进入暂停菜单可重新打开本菜单"},
+            "width": 300
         }
     ],
     "title": "菜 单",

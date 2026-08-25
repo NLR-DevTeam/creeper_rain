@@ -5,7 +5,7 @@
         {
             "key": "speed",
             "type": "number_range",
-            "width": 400,
+            "width": 300,
             "start": 0.1,
             "end": 2,
             "step": 0.1,
@@ -15,7 +15,7 @@
         {
             "key": "radius",
             "type": "number_range",
-            "width": 400,
+            "width": 300,
             "start": 1,
             "end": 40,
             "step": 1,
@@ -25,7 +25,7 @@
         {
             "key": "number",
             "type": "number_range",
-            "width": 400,
+            "width": 300,
             "start": 1,
             "end": 20,
             "step": 1,
@@ -35,7 +35,7 @@
         {
             "key": "interval",
             "type": "number_range",
-            "width": 400,
+            "width": 300,
             "start": 1,
             "end": 100,
             "step": 1,
@@ -45,7 +45,7 @@
         {
             "key": "hight",
             "type": "number_range",
-            "width": 400,
+            "width": 300,
             "start": 1,
             "end": 50,
             "step": 1,
@@ -55,12 +55,19 @@
         {
             "key": "boom_time",
             "type": "number_range",
-            "width": 400,
+            "width": 300,
             "start": 1,
             "end": 100,
             "step": 1,
             "initial": 30,
             "label": {"text":"Creeper落地后引爆时间（单位tick,默认30tick）","color": "aqua"}
+        },
+        {
+            "key": "powered",
+            "type": "boolean",
+            "label": {"text": "是否开启困难模式（闪电Creeper）","color": "red"},
+            "on_true": "1",
+            "on_false": "0"
         }
     ],
     "actions": [
@@ -68,7 +75,7 @@
             "label": {"text": "保 存","color": "green","hover_event": {"action": "show_text","value": "保存当前设置"}},
             "action": {
                 "type": "dynamic/run_command",
-                "template": "function creeper_rain:setting/use_setting {number:$(number),radius:$(radius),interval:$(interval),speed:$(speed),hight:$(hight),time:$(boom_time)}"
+                "template": "function creeper_rain:setting/use_setting {number:$(number),radius:$(radius),interval:$(interval),speed:$(speed),hight:$(hight),time:$(boom_time),status:$(powered)}"
             }
         }
     ],
